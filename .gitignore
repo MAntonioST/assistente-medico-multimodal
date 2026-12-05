@@ -1,0 +1,18 @@
+# Ambientes Virtuais
+.venv/
+venv/
+env/
+
+# Chaves e Configurações Locais
+.env
+
+# Dados e Mídias (Não subir vídeos/áudios pesados pro GitHub)
+data/raw/audios/*
+data/raw/videos/*
+data/raw/sinais_vitais/*s
+!data/raw/**/.gitkeep
+
+# Cache do Python e Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
