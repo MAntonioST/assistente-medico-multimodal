@@ -5,14 +5,23 @@ env/
 
 # Chaves e Configurações Locais
 .env
+.env.*
+!.env.example
 
 # Dados e Mídias (Não subir vídeos/áudios pesados pro GitHub)
 data/raw/audios/*
 data/raw/videos/*
-data/raw/sinais_vitais/*s
+data/raw/sinais_vitais/*
 !data/raw/**/.gitkeep
 
 # Cache do Python e Jupyter
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+# Artefatos de build e cobertura
+.build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+.pytest_cache/

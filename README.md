@@ -12,6 +12,19 @@ Realizar a fusão de diferentes tipos de dados médicos para apoiar a decisão c
 
 ## 🧩 Módulos e Arquitetura
 
+O código está organizado como uma aplicação modular com **arquitetura hexagonal (Ports & Adapters)**. O domínio e os casos de uso ficam independentes de Azure, modelos de IA, armazenamento e frameworks; essas tecnologias entram por adaptadores substituíveis.
+
+```mermaid
+flowchart LR
+    IN[API / CLI / Notebook] --> UC[Casos de uso]
+    UC --> PORT[Portas de saída]
+    PORT -. implementadas por .-> AD[Adaptadores: Azure / ML / persistência]
+    UC --> DOM[Domínio]
+    AD --> DOM
+```
+
+A primeira fatia executável demonstra detecção de desvios por limites explicitamente configurados. **É didática e não contém faixas clínicas, diagnóstico nem alertas reais.** Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para os limites e regras de dependência.
+
 ### 📹 1. Módulo de Visão Computacional (Vídeo)
 Processamento de vídeos clínicos para detectar movimentos anômalos ou eventos fora do padrão.
 * **Tecnologias:** YOLOv8 (detecção de objetos/áreas) e OpenPose (análise postural).
@@ -37,29 +50,30 @@ Monitoramento de dados contínuos para alertar a equipe médica sobre desvios pe
 ## 📂 Estrutura do Repositório
 ```text
 assistente-medico-multimodal/
-├── data/
-│   ├── raw/
-│   │   ├── audios/         # Gravações de consultas (wav/mp3)
-│   │   ├── sinais_vitais/  # Datasets de séries temporais (csv)
-│   │   └── videos/         # Vídeos clínicos e de fisioterapia (mp4)
-├── docs/                   # Relatório técnico e documentação
-├── notebooks/              # Notebooks Jupyter/Colab para experimentação
-├── src/                    # Scripts Python principais
+├── data/raw/              # Datasets locais; não versionar dados sensíveis
+├── docs/                  # Arquitetura, decisões e relatório técnico
+├── notebooks/             # Experimentos reproduzíveis
+├── src/assistente_medico/
+│   ├── domain/             # Entidades e regras independentes
+│   ├── application/        # Casos de uso e portas
+│   └── adapters/           # Implementações de integrações e algoritmos
+├── tests/                  # Testes automatizados
+├── pyproject.toml
 └── README.md
 ```
 
 ## 🚀 Como Executar
-*(Instruções detalhadas serão adicionadas conforme o desenvolvimento dos módulos)*
 
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/SEU_USUARIO/assistente-medico-multimodal.git
-   ```
-2. Instale as dependências:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Configure as credenciais do Azure no arquivo `.env`.
+Requer Python 3.11 ou superior.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+python -m pytest -q
+```
+
+No PowerShell, ative o ambiente com `.venv\Scripts\Activate.ps1`. As integrações Azure ainda não fazem parte desta fundação; não é necessário configurar credenciais para executar os testes.
 
 ## 📺 Demonstração
 [![Vídeo de Demonstração](https://img.shields.io/badge/YouTube-Assistir_Demonstração-red?style=for-the-badge&logo=youtube)](LINK_DO_SEU_VIDEO_AQUI)
