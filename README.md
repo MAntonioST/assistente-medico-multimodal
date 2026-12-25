@@ -14,16 +14,8 @@ Realizar a fusão de diferentes tipos de dados médicos para apoiar a decisão c
 
 O código está organizado como uma aplicação modular com **arquitetura hexagonal (Ports & Adapters)**. O domínio e os casos de uso ficam independentes de Azure, modelos de IA, armazenamento e frameworks; essas tecnologias entram por adaptadores substituíveis.
 
-```mermaid
-flowchart LR
-    IN[API / CLI / Notebook] --> UC[Casos de uso]
-    UC --> PORT[Portas de saída]
-    PORT -. implementadas por .-> AD[Adaptadores: Azure / ML / persistência]
-    UC --> DOM[Domínio]
-    AD --> DOM
-```
-
-A primeira fatia executável demonstra detecção de desvios por limites explicitamente configurados. **É didática e não contém faixas clínicas, diagnóstico nem alertas reais.** Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para os limites e regras de dependência.
+   ![Diagrama visual da arquitetura do Assistente Médico Multimodal](docs/assistente-medico-arquitetura.png)
+   A primeira fatia executável demonstra detecção de desvios por limites explicitamente configurados. **É didática e não contém faixas clínicas, diagnóstico nem alertas reais.** Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para os limites e regras de dependência.
 
 ### 📹 1. Módulo de Visão Computacional (Vídeo)
 Processamento de vídeos clínicos para detectar movimentos anômalos ou eventos fora do padrão.
